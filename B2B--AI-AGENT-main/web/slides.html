@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Giới Thiệu Trợ Lý AI Phân Tích Dữ Liệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --paper: #fffdf8;
+      --rose: #e11d48;
+      --rose-soft: #fff1f5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-soft: #f0f9ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      color: #94a3b8;
+      font-size: 11.5px;
+    }
+
+    .counter-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fbbf24;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      background: #475569;
+      transform: translateY(-1px);
+    }
+
+    .btn-amber {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+    }
+
+    .btn-amber:hover {
+      background: #b45309;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border-color: #be123c;
+      color: #fff;
+    }
+
+    .btn-rose:hover {
+      opacity: 0.92;
+    }
+
+    .progress-track {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #f59e0b, #e11d48);
+      transition: width 0.25s ease;
+    }
+
+    .stage {
+      flex: 1;
+      background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      max-height: 640px;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      padding: 40px 52px 30px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.26s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid #fef08a;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #be123c;
+      background: #ffe4e6;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .slide-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .slide-sub {
+      font-size: 15px;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 12px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Hero Cover */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-h1 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .hero-h1 span {
+      color: #e11d48;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .hero-dark {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-num-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .hero-num-box .n {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .hero-num-box .l {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    /* Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.t-rose {
+      border-top: 5px solid var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .card.t-amber {
+      border-top: 5px solid var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .card.t-blue {
+      border-top: 5px solid var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .card.t-emerald {
+      border-top: 5px solid var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .card.t-purple {
+      border-top: 5px solid var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .card-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .card-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .simple-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .simple-list li::before {
+      content: "• ";
+      color: #e11d48;
+      font-weight: 800;
+    }
+
+    /* 5-Step Flow */
+    .flow-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step-box {
+      background: #fff;
+      border: 2px solid #fcd34d;
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .step-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    /* Compare */
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      align-items: center;
+      font-size: 15px;
+    }
+
+    .compare-head {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .old-txt {
+      color: #64748b;
+    }
+
+    .new-txt {
+      color: #047857;
+      font-weight: 700;
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      color: #78350f;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .bottom-dots {
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      padding: 9px 18px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dot-btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .dot-btn.active {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #fff;
+    }
+
+    html, body {
+      overflow-x: auto;
+    }
+
+    .top-bar, .progress-track, .stage, .bottom-dots {
+      min-width: 1180px;
+    }
+
+    .stage {
+      overflow: auto;
+    }
+
+    .slide {
+      min-width: 1080px;
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background: #fff;
+        height: auto;
+        overflow: visible;
+      }
+
+      .top-bar,
+      .progress-track,
+      .bottom-dots {
+        display: none !important;
+      }
+
+      .stage {
+        background: #fff;
+        padding: 0;
+        display: block;
+        overflow: visible;
+      }
+
+      .slide {
+        display: flex !important;
+        max-width: 100%;
+        max-height: none;
+        height: 185mm;
+        margin: 0 0 10mm 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <div class="brand-badge">AI</div>
+      <div>
+        <div class="brand-title">Giới Thiệu Web Trợ Lý AI Phân Tích Dữ Liệu</div>
+        <div class="brand-sub">Ngắn gọn · Dễ hiểu · Trực quan</div>
+      </div>
+    </div>
+
+    <div class="counter-pill" id="slideCounter">SLIDE 01 / 08</div>
+
+    <div class="controls">
+      <button type="button" class="btn" onclick="prevSlide()">&larr; Trước</button>
+      <button type="button" class="btn" onclick="nextSlide()">Tiếp &rarr;</button>
+      <button type="button" class="btn" onclick="toggleFullscreen()">Toàn Màn Hình</button>
+      <button type="button" class="btn btn-amber" onclick="downloadIntroPptx()">Tải PowerPoint (.pptx)</button>
+      <button type="button" class="btn" onclick="window.print()">In / Lưu PDF</button>
+      <a class="btn btn-rose" href="/">Mở Web &rarr;</a>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="stage">
+    <!-- SLIDE 1: TRANG BÌA -->
+    <section class="slide active" data-title="Trang bìa">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">Giới Thiệu Hệ Thống</span>
+          <div class="slide-title">WEB TRỢ LÝ AI PHÂN TÍCH DỮ LIỆU &amp; TẠO BÁO CÁO</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-h1">Tải File Lên &rarr; Nhận Ngay <span>Biểu Đồ, Báo Cáo &amp; Slide</span></h1>
+            <p class="hero-lead">
+              Một trang web giúp bạn tự động lọc lỗi dữ liệu, tính doanh thu — lợi nhuận và xuất sẵn file Word,
+              PowerPoint, Excel chỉ trong vài phút.
+            </p>
+          </div>
+          <div class="hero-dark">
+            <div class="hero-num-box">
+              <div class="n">5 Bước</div>
+              <div class="l">Quy trình rõ ràng, dễ làm theo</div>
+            </div>
+            <div class="hero-num-box">
+              <div class="n">4 Nhóm</div>
+              <div class="l">Người dùng phân quyền rõ</div>
+            </div>
+            <div class="hero-num-box">
+              <div class="n">3 Loại File</div>
+              <div class="l">Word · Slide · Excel</div>
+            </div>
+            <div class="hero-num-box">
+              <div class="n">100%</div>
+              <div class="l">Tính từ dữ liệu thật bạn tải lên</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Trợ Lý AI Doanh Nghiệp</span>
+        <span>Bấm phím &larr; / &rarr; để chuyển trang</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WEB NÀY LÀ GÌ -->
+    <section class="slide" data-title="Web này là gì?">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">1. Web Này Là Gì?</span>
+          <div class="slide-title">Trợ Lý Làm Báo Cáo Tự Động Trên Trình Duyệt</div>
+          <div class="slide-sub">Giúp biến bảng dữ liệu thô thành thông tin dễ đọc, dễ trình bày</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card t-rose">
+            <div class="card-num">Việc 1</div>
+            <div class="card-title">Tự Lọc Dữ Liệu Lỗi</div>
+            <div class="card-text">Đọc file Excel, tự tách riêng dòng trùng lặp, đơn huỷ, đơn trả hàng và các ô nhập
+              sai.</div>
+          </div>
+          <div class="card t-blue">
+            <div class="card-num">Việc 2</div>
+            <div class="card-title">Tự Tính Số &amp; Vẽ Biểu Đồ</div>
+            <div class="card-text">Tự tính doanh thu, lợi nhuận, mặt hàng bán chạy nhất và vẽ sẵn 4 biểu đồ dễ nhìn.
+            </div>
+          </div>
+          <div class="card t-emerald">
+            <div class="card-num">Việc 3</div>
+            <div class="card-title">Tạo Sẵn Báo Cáo &amp; Slide</div>
+            <div class="card-text">Xem báo cáo ngay trên web và tải về file Word, PowerPoint, Excel để mang đi họp.
+            </div>
+          </div>
+        </div>
+        <div class="note-box">
+          AI làm phần việc nặng — Con người luôn là người kiểm tra và bấm xác nhận ở mỗi bước.
+        </div>
+      </div>
+      <div class="slide-foot"><span>1. Web này là gì?</span><span>02 / 08</span></div>
+    </section>
+
+    <!-- SLIDE 3: TRƯỚC & SAU -->
+    <section class="slide" data-title="Trước & Sau">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">1. Vì Sao Cần Web Này?</span>
+          <div class="slide-title">Khác Biệt Khi Dùng Web Trợ Lý AI</div>
+        </div>
+      </div>
+      <div class="slide-body" style="gap:12px;">
+        <div class="compare-row compare-head">
+          <div>Công Việc</div>
+          <div>Làm Thủ Công Trước Đây</div>
+          <div>Khi Dùng Web AI Này</div>
+        </div>
+        <div class="compare-row">
+          <div><b>Lọc lỗi Excel</b></div>
+          <div class="old-txt">Soi từng dòng bằng tay, rất dễ bỏ sót đơn trùng hoặc đơn huỷ.</div>
+          <div class="new-txt">AI tự phát hiện và tách lỗi chỉ trong vài giây.</div>
+        </div>
+        <div class="compare-row">
+          <div><b>Làm báo cáo &amp; slide</b></div>
+          <div class="old-txt">Mất nhiều giờ copy bảng, vẽ biểu đồ rồi căn chỉnh lại.</div>
+          <div class="new-txt">1 bấm chuột xuất đủ Word, Slide PowerPoint và Excel.</div>
+        </div>
+        <div class="compare-row">
+          <div><b>Kiểm soát số liệu</b></div>
+          <div class="old-txt">Mỗi bộ phận giữ một file, số liệu hay bị lệch nhau.</div>
+          <div class="new-txt">Chung một nguồn dữ liệu sạch, ai sửa gì đều được ghi lại.</div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>So sánh Trước &amp; Sau</span><span>03 / 08</span></div>
+    </section>
+
+    <!-- SLIDE 4: NGƯỜI DÙNG -->
+    <section class="slide" data-title="Người dùng">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">2. Ai Sử Dụng Web Này?</span>
+          <div class="slide-title">4 Nhóm Người Dùng Với Quyền Hạn Rõ Ràng</div>
+          <div class="slide-sub">Mỗi người đăng nhập sẽ chỉ thấy đúng phần việc của mình</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card t-rose">
+            <div class="card-num">Nhóm 1</div>
+            <div class="card-title">Quản Trị Viên</div>
+            <ul class="simple-list">
+              <li>Dùng được toàn bộ tính năng.</li>
+              <li>Quản lý tài khoản &amp; cài đặt.</li>
+            </ul>
+          </div>
+          <div class="card t-purple">
+            <div class="card-num">Nhóm 2</div>
+            <div class="card-title">Quản Lý / Trưởng Phòng</div>
+            <ul class="simple-list">
+              <li>Xem tổng quan số liệu.</li>
+              <li>Bấm duyệt hoặc từ chối hồ sơ.</li>
+            </ul>
+          </div>
+          <div class="card t-blue">
+            <div class="card-num">Nhóm 3</div>
+            <div class="card-title">Nhân Viên Kinh Doanh</div>
+            <ul class="simple-list">
+              <li>Tải file dữ liệu &amp; lọc lỗi.</li>
+              <li>Tạo biểu đồ, báo cáo gửi sếp.</li>
+            </ul>
+          </div>
+          <div class="card t-emerald">
+            <div class="card-num">Nhóm 4</div>
+            <div class="card-title">Khách Hàng</div>
+            <ul class="simple-list">
+              <li>Gửi yêu cầu đặt hàng mới.</li>
+              <li>Xem tiến độ xử lý đơn của mình.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>2. Các nhóm người dùng</span><span>04 / 08</span></div>
+    </section>
+
+    <!-- SLIDE 5: QUY TRÌNH 5 BƯỚC -->
+    <section class="slide" data-title="Quy trình 5 bước">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">3. Các Luồng Quy Trình</span>
+          <div class="slide-title">Quy Trình Làm Việc Gồm 5 Bước Đơn Giản</div>
+          <div class="slide-sub">Đi lần lượt từ Bước 1 đến Bước 5 — rõ ràng, không sợ nhầm lẫn</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="flow-5">
+          <div class="step-box">
+            <div class="step-circle">1</div>
+            <div class="step-title">Nhập Dữ Liệu</div>
+            <div class="step-desc">Điền tên dự án &amp; tải file Excel lên.</div>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">2</div>
+            <div class="step-title">Lọc Lỗi</div>
+            <div class="step-desc">AI lọc dòng sai, bạn kiểm tra và xác nhận.</div>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">3</div>
+            <div class="step-title">Phân Tích</div>
+            <div class="step-desc">Tự tính doanh thu, sản phẩm bán chạy.</div>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">4</div>
+            <div class="step-title">Báo Cáo &amp; Xuất File</div>
+            <div class="step-desc">Xem biểu đồ, báo cáo web &amp; tải file.</div>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">5</div>
+            <div class="step-title">Phê Duyệt</div>
+            <div class="step-desc">Quản lý xem lại và bấm chốt duyệt.</div>
+          </div>
+        </div>
+        <div class="note-box">
+          Khi làm mới hoặc đăng xuất, web luôn quay về Bước 1 để đảm bảo không bị lẫn dữ liệu cũ.
+        </div>
+      </div>
+      <div class="slide-foot"><span>3. Quy trình 5 bước</span><span>05 / 08</span></div>
+    </section>
+
+    <!-- SLIDE 6: BƯỚC 1-3 -->
+    <section class="slide" data-title="Bước 1 đến Bước 3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">3. Chi Tiết Luồng Xử Lý</span>
+          <div class="slide-title">Từ File Thô Thành Dữ Liệu Sạch (Bước 1 &rarr; Bước 3)</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card t-amber">
+            <div class="card-num">Bước 1 · Nhập Liệu</div>
+            <div class="card-title">Tải File Lên Rất Nhanh</div>
+            <ul class="simple-list">
+              <li>Nhập ngắn gọn tên công ty &amp; mục tiêu.</li>
+              <li>Chọn file Excel, CSV hoặc dán bảng vào.</li>
+            </ul>
+          </div>
+          <div class="card t-blue">
+            <div class="card-num">Bước 2 · Làm Sạch</div>
+            <div class="card-title">Tự Lọc &amp; Nhờ AI Sửa Hộ</div>
+            <ul class="simple-list">
+              <li>Tự tách đơn trùng, đơn huỷ, đơn trả.</li>
+              <li>Gõ tiếng Việt nhờ trợ lý <b>Miffy AI</b> sửa bảng ngay.</li>
+            </ul>
+          </div>
+          <div class="card t-emerald">
+            <div class="card-num">Bước 3 · Phân Tích</div>
+            <div class="card-title">Nhìn Rõ Điểm Mạnh &amp; Điểm Yếu</div>
+            <ul class="simple-list">
+              <li>Chỉ ra sản phẩm nào mang lại nhiều tiền nhất.</li>
+              <li>Cảnh báo cửa hàng hoặc khu vực đang yếu.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Chi tiết Bước 1, 2 và 3</span><span>06 / 08</span></div>
+    </section>
+
+    <!-- SLIDE 7: BƯỚC 4 & 5 -->
+    <section class="slide" data-title="Bước 4 & 5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">3. Kết Quả Đầu Ra</span>
+          <div class="slide-title">Bước 4 (Xem &amp; Xuất File) &amp; Bước 5 (Quản Lý Duyệt)</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card t-rose">
+            <div class="card-num">Xuất Báo Cáo</div>
+            <div class="card-title">Báo Cáo Web &amp; File Word</div>
+            <ul class="simple-list">
+              <li>Đọc đầy đủ 8 phần báo cáo ngay trên web.</li>
+              <li>Tải về file Word hoặc In ra PDF chỉ với 1 bấm.</li>
+            </ul>
+          </div>
+          <div class="card t-amber">
+            <div class="card-num">Xuất Slide</div>
+            <div class="card-title">Slide Thuyết Trình Tự Động</div>
+            <ul class="simple-list">
+              <li>Xem trước 8 trang slide ngay trên màn hình.</li>
+              <li>Tải file PowerPoint (<code>.pptx</code>) để trình chiếu.</li>
+            </ul>
+          </div>
+          <div class="card t-emerald">
+            <div class="card-num">Biểu Đồ &amp; Phê Duyệt</div>
+            <div class="card-title">Bảng Tổng Quan, Excel &amp; Duyệt</div>
+            <ul class="simple-list">
+              <li>Tự đồng bộ biểu đồ lên Trang Tổng Quan &amp; xuất Excel.</li>
+              <li>Quản lý duyệt đơn ở Bước 5, lưu lại lịch sử rõ ràng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Chi tiết Bước 4 &amp; Bước 5</span><span>07 / 08</span></div>
+    </section>
+
+    <!-- SLIDE 8: CÔNG DỤNG & KẾT THÚC -->
+    <section class="slide" data-title="Công dụng & Bắt đầu">
+      <div class="slide-head">
+        <div>
+          <span class="slide-tag">4. Công Dụng Chính</span>
+          <div class="slide-title">4 Lợi Ích Lớn Nhất &amp; Trải Nghiệm Ngay</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card t-amber">
+            <div class="card-title">Tiết Kiệm Thời Gian</div>
+            <div class="card-text">Làm xong báo cáo và slide chỉ trong vài phút thay vì cả buổi.</div>
+          </div>
+          <div class="card t-emerald">
+            <div class="card-title">Số Liệu Chính Xác</div>
+            <div class="card-text">Loại sạch đơn trùng, đơn huỷ trước khi tính doanh thu.</div>
+          </div>
+          <div class="card t-blue">
+            <div class="card-title">Dễ Hiểu, Dễ Dùng</div>
+            <div class="card-text">Không cần giỏi kỹ thuật, có trợ lý Miffy AI hướng dẫn 24/7.</div>
+          </div>
+          <div class="card t-rose">
+            <div class="card-title">An Toàn &amp; Minh Bạch</div>
+            <div class="card-text">Phân quyền rõ từng người, quản lý kiểm duyệt trước khi chốt.</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:6px;">
+          <a href="/" class="btn btn-rose" style="padding:12px 24px; font-size:15px;">Mở Web Dùng Thử Ngay &rarr;</a>
+          <button type="button" class="btn btn-amber" style="padding:12px 24px; font-size:15px;"
+            onclick="downloadIntroPptx()">Tải Bộ Slide PowerPoint (.pptx)</button>
+          <button type="button" class="btn" style="padding:12px 20px; font-size:15px;" onclick="goToSlide(0)">Xem Lại Từ
+            Đầu</button>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Cảm ơn đã lắng nghe!</span><span>08 / 08</span></div>
+    </section>
+  </main>
+
+  <nav class="bottom-dots" id="bottomDots" aria-label="Chuyển nhanh slide"></nav>
+
+  <script>
+    const slideEls = Array.from(document.querySelectorAll('.slide'));
+    let currentIdx = 0;
+
+    function renderDots() {
+      const wrap = document.getElementById('bottomDots');
+      if (!wrap) return;
+      wrap.innerHTML = ap((el, idx) => {
+        const title = el.getAttribute('data-title') || ('Trang ' + (idx + 1));
+        return '<button type="button" class="dot-btn ' + (idx === currentIdx ? 'active' : '') + '" onclick="goToSlide(' + idx + ')">' + (idx + 1) + '. ' + title + '</button>';
+      }).join('');
+    }
+
+    function goToSlide(idx) {
+      if (!slideEls.length) return;
+      currentIdx = (idx + slideEls.length) % slideEls.length;
+      slideEls.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+      const counter = document.getElementById('slideCounter');
+      if (counter) counter.textContent = 'SLIDE ' + String(currentIdx + 1).padStart(2, '0') + ' / ' + String(slideEls.length).padStart(2, '0');
+      const fill = document.getElementById('progressFill');
+      if (fill) fill.style.width = (((currentIdx + 1) / slideEls.length) * 100).toFixed(1) + '%';
+      renderDots();
+    }
+
+    function nextSlide() { goToSlide(currentIdx + 1); }
+    function prevSlide() { goToSlide(currentIdx - 1); }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+    });
+
+    const INTRO_SLIDES_DATA = [
+      {
+        tag: 'SLIDE 1 · TRANG BÌA',
+        title: 'WEB TRỢ LÝ AI PHÂN TÍCH DỮ LIỆU & TẠO BÁO CÁO',
+        subtitle: 'Tải file lên -> Nhận ngay biểu đồ, báo cáo và slide thuyết trình chỉ sau vài phút',
+        bullets: [
+          '5 Bước làm việc đơn giản, dễ hiểu cho mọi người.',
+          '4 Nhóm người dùng với quyền hạn rõ ràng.',
+          'Xuất sẵn 3 loại file quen thuộc: Word, PowerPoint và Excel.',
+          '100% số liệu tính từ dữ liệu thật bạn tải lên.'
+        ]
+      },
+      {
+        tag: 'SLIDE 2 · WEB NÀY LÀ GÌ?',
+        title: 'Trợ Lý Làm Báo Cáo Tự Động Trên Trình Duyệt',
+        subtitle: 'Biến bảng dữ liệu thô thành biểu đồ và báo cáo gọn đẹp, dễ đọc',
+        bullets: [
+          'Việc 1 — Tự lọc dữ liệu lỗi: Tách riêng đơn trùng, đơn huỷ, đơn trả hàng và ô nhập sai.',
+          'Việc 2 — Tự tính số & vẽ biểu đồ: Tính doanh thu, lợi nhuận, mặt hàng bán chạy và vẽ 4 biểu đồ.',
+          'Việc 3 — Tạo sẵn báo cáo & slide: Xem trực tiếp trên web hoặc tải file Word, PowerPoint, Excel.',
+          'AI làm phần việc nặng — Con người luôn kiểm tra và bấm xác nhận ở mỗi bước.'
+        ]
+      },
+      {
+        tag: 'SLIDE 3 · VÌ SAO CẦN WEB NÀY?',
+        title: 'Khác Biệt Trước & Sau Khi Dùng Web',
+        subtitle: 'Nhanh hơn, ít sai sót hơn và dễ kiểm soát hơn cách làm thủ công',
+        bullets: [
+          'Lọc lỗi Excel: Trước làm tay dễ sót -> Nay AI tự lọc chỉ trong vài giây.',
+          'Làm báo cáo & slide: Trước mất nhiều giờ copy, căn chỉnh -> Nay 1 bấm ra đủ Word, Slide, Excel.',
+          'Kiểm soát số liệu: Trước mỗi nơi một file dễ lệch -> Nay chung một nguồn dữ liệu sạch, rõ ràng.'
+        ]
+      },
+      {
+        tag: 'SLIDE 4 · AI SỬ DỤNG WEB NÀY?',
+        title: '4 Nhóm Người Dùng Với Quyền Hạn Rõ Ràng',
+        subtitle: 'Mỗi người đăng nhập sẽ chỉ thấy đúng phần việc của mình',
+        bullets: [
+          'Quản trị viên: Dùng được toàn bộ tính năng, quản lý tài khoản và cài đặt.',
+          'Quản lý / Trưởng phòng: Xem tổng quan số liệu, bấm duyệt hoặc từ chối hồ sơ.',
+          'Nhân viên kinh doanh: Tải file dữ liệu, lọc lỗi, tạo biểu đồ và báo cáo gửi sếp.',
+          'Khách hàng: Gửi yêu cầu đặt hàng mới và xem tiến độ xử lý đơn của mình.'
+        ]
+      },
+      {
+        tag: 'SLIDE 5 · CÁC LUỒNG QUY TRÌNH',
+        title: 'Quy Trình Làm Việc Gồm 5 Bước Đơn Giản',
+        subtitle: 'Đi lần lượt từ Bước 1 đến Bước 5 — rõ ràng, không sợ nhầm lẫn',
+        bullets: [
+          'Bước 1 — Nhập dữ liệu: Điền tên dự án & tải file Excel lên.',
+          'Bước 2 — Lọc lỗi: AI tự lọc dòng sai, bạn kiểm tra và xác nhận.',
+          'Bước 3 — Phân tích: Tự tính doanh thu & mặt hàng bán chạy.',
+          'Bước 4 — Báo cáo & Xuất file: Xem biểu đồ, báo cáo web & tải Word, Slide, Excel.',
+          'Bước 5 — Phê duyệt: Quản lý xem lại và bấm chốt duyệt. Khi làm mới/đăng xuất luôn quay về Bước 1.'
+        ]
+      },
+      {
+        tag: 'SLIDE 6 · CHI TIẾT BƯỚC 1 -> BƯỚC 3',
+        title: 'Từ File Thô Thành Dữ Liệu Sạch',
+        subtitle: 'Thao tác nhanh gọn, có trợ lý Miffy AI hỗ trợ bằng tiếng Việt',
+        bullets: [
+          'Bước 1 (Nhập liệu): Điền ngắn gọn tên công ty, mục tiêu rồi chọn file Excel, CSV hoặc dán bảng.',
+          'Bước 2 (Làm sạch): Tự tách đơn trùng, đơn huỷ, đơn trả; có thể gõ tiếng Việt nhờ Miffy AI sửa bảng.',
+          'Bước 3 (Phân tích): Tự chỉ ra sản phẩm bán chạy nhất và khu vực/cửa hàng cần cải thiện.'
+        ]
+      },
+      {
+        tag: 'SLIDE 7 · CHI TIẾT BƯỚC 4 & BƯỚC 5',
+        title: 'Xem Trực Tiếp, Xuất Đủ File & Chốt Phê Duyệt',
+        subtitle: 'Mọi số liệu đồng bộ sẵn sàng cho cuộc họp và gửi lãnh đạo',
+        bullets: [
+          'Báo cáo Web & Word: Đọc đủ 8 phần báo cáo trên web, tải file Word hoặc In ra PDF.',
+          'Slide thuyết trình: Xem trước 8 trang slide ngay trên web và tải file PowerPoint (.pptx).',
+          'Bảng tổng quan & Excel: Tự đồng bộ lên Trang Tổng Quan và tải file Excel nhiều trang.',
+          'Bước 5 (Phê duyệt): Quản lý bấm duyệt hồ sơ và hệ thống lưu lại lịch sử rõ ràng.'
+        ]
+      },
+      {
+        tag: 'SLIDE 8 · CÔNG DỤNG CHÍNH',
+        title: '4 Lợi Ích Lớn Nhất Của Web Trợ Lý AI',
+        subtitle: 'Cảm ơn đã lắng nghe — Mời trải nghiệm trực tiếp trên web!',
+        bullets: [
+          '1. Tiết kiệm thời gian: Xong báo cáo và slide trong vài phút thay vì cả buổi.',
+          '2. Số liệu chính xác: Loại sạch đơn trùng, đơn huỷ trước khi tính doanh thu.',
+          '3. Dễ hiểu, dễ dùng: Không cần giỏi kỹ thuật, có trợ lý Miffy AI hướng dẫn 24/7.',
+          '4. An toàn & minh bạch: Phân quyền rõ từng người, quản lý kiểm duyệt trước khi chốt.'
+        ]
+      }
+    ];
+
+    function xmlEsc(s) {
+      return String(s || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ' ')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+    function utf8Bytes(str) {
+      if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+      const e = unescape(encodeURIComponent(str));
+      const b = new Uint8Array(e.length);
+      for (let i = 0; i < e.length; i++) b[i] = e.charCodeAt(i);
+      return b;
+    }
+    const CRC_TBL = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); t[i] = c >>> 0; }
+      return t;
+    })();
+    function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC_TBL[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+    function makeZip(files) {
+      const lc = [], cc = []; let off = 0;
+      files.forEach(f => {
+        const nb = utf8Bytes(f.name), db = f.bytes, cr = crc32(db), sz = db.length;
+        const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+        lv.setUint16(12, 0x5421, true); lv.setUint32(14, cr, true); lv.setUint32(18, sz, true); lv.setUint32(22, sz, true);
+        lv.setUint16(26, nb.length, true); lh.set(nb, 30); lc.push(lh, db);
+        const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+        cv.setUint16(14, 0x5421, true); cv.setUint32(16, cr, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true);
+        cv.setUint16(28, nb.length, true); cv.setUint32(42, off, true); ch.set(nb, 46); cc.push(ch);
+        off += lh.length + sz;
+      });
+      const csz = cc.reduce((s, a) => s + a.length, 0);
+      const eo = new Uint8Array(22), ev = new DataView(eo.buffer);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+      ev.setUint32(12, csz, true); ev.setUint32(16, off, true);
+      const out = new Uint8Array(off + csz + 22); let p = 0;
+      lc.forEach(a => { out.set(a, p); p += a.length; }); cc.forEach(a => { out.set(a, p); p += a.length; }); out.set(eo, p);
+      return out;
+    }
+
+    function buildIntroPptxBytes() {
+      const box = (id, name, x, y, cx, cy, lines, fill, brd, sz, bold, clr) => {
+        const ps = lines.map(l => `<a:p><a:r><a:rPr lang="vi-VN" sz="${sz}"${bold ? ' b="1"' : ''}><a:solidFill><a:srgbClr val="${clr}"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${xmlEsc(l)}</a:t></a:r></a:p>`).join('');
+        return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="${fill}"/></a:solidFill><a:ln w="12700"><a:solidFill><a:srgbClr val="${brd}"/></a:solidFill></a:ln></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="160020" tIns="114300" rIns="160020" bIns="114300"/><a:lstStyle/>${ps}</p:txBody></p:sp>`;
+      };
+      const n = INTRO_SLIDES_DATA.length;
+      const overrides = INTRO_SLIDES_DATA.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('');
+      const sldIds = INTRO_SLIDES_DATA.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${3 + i}"/>`).join('');
+      const sldRels = INTRO_SLIDES_DATA.map((_, i) => `<Relationship Id="rId${3 + i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`).join('');
+      const files = [
+        { name: '[Content_Types].xml', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${overrides}</Types>`) },
+        { name: '_rels/.rels', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>`) },
+        { name: 'ppt/presentation.xml', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${sldIds}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`) },
+        { name: 'ppt/_rels/presentation.xml.rels', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>${sldRels}</Relationships>`) },
+        { name: 'ppt/slideMasters/slideMaster1.xml', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>`) },
+        { name: 'ppt/slideMasters/_rels/slideMaster1.xml.rels', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>`) },
+        { name: 'ppt/slideLayouts/slideLayout1.xml', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld></p:sldLayout>`) },
+        { name: 'ppt/slideLayouts/_rels/slideLayout1.xml.rels', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>`) },
+        { name: 'ppt/theme/theme1.xml', bytes: utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="SimpleIntro"><a:themeElements><a:clrScheme name="Office"><a:dk1><a:srgbClr val="0F172A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="334155"/></a:dk2><a:lt2><a:srgbClr val="FFFDF8"/></a:lt2><a:accent1><a:srgbClr val="E11D48"/></a:accent1><a:accent2><a:srgbClr val="D97706"/></a:accent2><a:accent3><a:srgbClr val="0284C7"/></a:accent3><a:accent4><a:srgbClr val="059669"/></a:accent4><a:accent5><a:srgbClr val="7C3AED"/></a:accent5><a:accent6><a:srgbClr val="475569"/></a:accent6><a:hlink><a:srgbClr val="0284C7"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink></a:clrScheme><a:fontScheme name="Office"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`) }
+      ];
+      const rel = utf8Bytes(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>`);
+      INTRO_SLIDES_DATA.forEach((s, i) => {
+        const hdr = box(2, 'Header', 457200, 320040, 11277600, 1463040, [s.tag + ' (' + (i + 1) + '/' + n + ')', s.title, s.subtitle], 'FFF1F5', 'FBCFE8', 2000, true, '9F1239');
+        const body = box(3, 'Body', 457200, 2011680, 11277600, 4297680, s.bullets.map(b => '• ' + b), 'FFFFFF', 'FDE68A', 1750, false, '1E293B');
+        const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFDF8"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${hdr}${body}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+        files.push({ name: `ppt/slides/slide${i + 1}.xml`, bytes: utf8Bytes(xml) });
+        files.push({ name: `ppt/slides/_rels/slide${i + 1}.xml.rels`, bytes: rel });
+      });
+      return makeZip(files);
+    }
+
+    function downloadIntroPptx() {
+      const bytes = buildIntroPptxBytes();
+      const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Slide_Gioi_Thieu_B2B_AI_Agent.pptx';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    goToSlide(0);
+  </script>
+</body>
+
+</html>
